@@ -1,0 +1,129 @@
+---
+# Kubernetes installation and configuration
+- name: Update apt cache
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+  tags:
+    - kubernetes
+    - apt
+
+- name: Install required packages for Kubernetes
+  apt:
+    name:
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - gnupg
+    state: present
+  tags:
+    - kubernetes
+    - packages
+
+- name: Create /etc/apt/keyrings directory
+  file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: '0755'
+  tags:
+    - kubernetes
+    - apt
+
+- name: Download and add Kubernetes GPG key
+  shell: |
+    curl -fsSL https://pkgs.k8s.io/core:/stable:/v{{ kubernetes_version }}/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+  args:
+    creates: /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+  tags:
+    - kubernetes
+    - apt
+
+- name: Add Kubernetes repository
+  shell: |
+    echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v{{ kubernetes_version }}/deb/ /' | tee /etc/apt/sources.list.d/kubernetes.list
+  tags:
+    - kubernetes
+    - apt
+
+- name: Install kubeadm, kubelet, and kubectl
+  apt:
+    name:
+      - kubeadm
+      - kubelet
+      - kubectl
+    state: present
+  tags:
+    - kubernetes
+    - packages
+
+# - name: Hold Kubernetes packages to prevent automatic updates
+#   dpkg_selections:
+#     name: "{{ item }}"
+#     selection: hold
+#   loop:
+#     - kubeadm
+#     - kubelet
+#     - kubectl
+#   tags:
+#     - kubernetes
+#     - packages
+
+# - name: Create kubelet default config directory
+#   file:
+#     path: /etc/default
+#     state: directory
+#     mode: '0755'
+#   tags:
+#     - kubernetes
+#     - config
+
+# - name: Configure kubelet to use systemd cgroup driver
+#   copy:
+#     content: |
+#       KUBELET_EXTRA_ARGS=--cgroup-driver=systemd
+#     dest: /etc/default/kubelet
+#     mode: '0644'
+#   notify: restart kubelet
+#   tags:
+#     - kubernetes
+#     - config
+
+# - name: Enable and start kubelet service
+#   systemd:
+#     name: kubelet
+#     state: started
+#     enabled: yes
+#     daemon_reload: yes
+#   tags:
+#     - kubernetes
+#     - service
+
+# - name: Verify kubectl installation
+#   command: kubectl version --client --output=yaml
+#   register: kubectl_version
+#   changed_when: false
+#   tags:
+#     - kubernetes
+#     - verify
+
+# - name: Display kubectl version
+#   debug:
+#     msg: "{{ kubectl_version.stdout }}"
+#   tags:
+#     - kubernetes
+#     - verify
+
+# - name: Verify kubeadm installation
+#   command: kubeadm version
+#   register: kubeadm_version
+#   changed_when: false
+#   tags:
+#     - kubernetes
+#     - verify
+
+# - name: Display kubeadm version
+#   debug:
+#     msg: "{{ kubeadm_version.stdout }}"
+#   tags:
+#     - kubernetes
+#     - verify

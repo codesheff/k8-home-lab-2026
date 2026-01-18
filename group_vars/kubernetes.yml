@@ -6,5 +6,5 @@ container_runtime: containerd
 container_runtime_version: "1.6.0"
 
 # Kubernetes configuration
-kubernetes_version: "1.27.0"
+kubernetes_version: "1.35.0"
 kubernetes_cni: cilium

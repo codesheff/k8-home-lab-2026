@@ -23,3 +23,10 @@ ansible-playbook playbooks/prechecks.yml --limit k8s-control-01
 ==========
 
 ansible-playbook playbooks/prechecks.yml --limit k8s-control-01 --tags prechecks_ports --list-tasks
+
+==========
+
+ansible-playbook playbooks/site.yml --tags kubernetes
+
+ansible all -m command -a "kubectl version --client"
+ansible all -m command -a "kubeadm version"
