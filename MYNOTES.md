@@ -4,6 +4,11 @@ setup VMs
 setup ssh
 setup passwordless sudo
 
+`
+# On each target VM (as root or existing sudo user)
+echo "steadmin ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/steadmin
+`
+
 ansible-playbook playbooks/site.yml --tags prechecks    # Validate first
 ansible-playbook playbooks/site.yml --tags common        # System setup
 ansible-playbook playbooks/site.yml                      # Full deployment
