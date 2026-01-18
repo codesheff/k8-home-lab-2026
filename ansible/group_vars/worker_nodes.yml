@@ -1,0 +1,3 @@
+---
+# Worker node specific variables
+k8s_role: worker

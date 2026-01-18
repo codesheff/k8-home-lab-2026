@@ -1,0 +1,4 @@
+---
+# defaults file for containerd role
+containerd_version: "1.7.11"
+container_runtime: "containerd"

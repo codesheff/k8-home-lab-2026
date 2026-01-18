@@ -1,0 +1,8 @@
+---
+# Playbook to configure base system on all VMs
+- name: Configure base system
+  hosts: k8s_cluster
+  become: yes
+  gather_facts: yes
+  roles:
+    - common

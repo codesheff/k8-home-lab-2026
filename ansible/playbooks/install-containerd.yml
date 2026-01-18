@@ -1,0 +1,8 @@
+---
+# Playbook to install container runtime on all VMs
+- name: Install container runtime
+  hosts: k8s_cluster
+  become: yes
+  gather_facts: yes
+  roles:
+    - containerd

@@ -1,0 +1,39 @@
+---
+# Playbook to verify Kubernetes cluster health
+- name: Verify Kubernetes cluster
+  hosts: master_nodes
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Check cluster info
+      command: kubectl cluster-info
+      environment:
+        KUBECONFIG: /etc/kubernetes/admin.conf
+      register: cluster_info
+      changed_when: false
+
+    - name: Display cluster info
+      debug:
+        var: cluster_info.stdout_lines
+
+    - name: Get nodes status
+      command: kubectl get nodes -o wide
+      environment:
+        KUBECONFIG: /etc/kubernetes/admin.conf
+      register: nodes_status
+      changed_when: false
+
+    - name: Display nodes status
+      debug:
+        var: nodes_status.stdout_lines
+
+    - name: Get pods in all namespaces
+      command: kubectl get pods --all-namespaces
+      environment:
+        KUBECONFIG: /etc/kubernetes/admin.conf
+      register: all_pods
+      changed_when: false
+
+    - name: Display all pods
+      debug:
+        var: all_pods.stdout_lines

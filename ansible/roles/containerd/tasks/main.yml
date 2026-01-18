@@ -1,0 +1,44 @@
+---
+# Install and configure containerd
+- name: Install required packages for containerd
+  apt:
+    name:
+      - containerd
+      - runc
+    state: present
+    update_cache: yes
+
+- name: Create containerd config directory
+  file:
+    path: /etc/containerd
+    state: directory
+    mode: '0755'
+
+- name: Generate default containerd configuration
+  shell: containerd config default > /etc/containerd/config.toml
+  args:
+    creates: /etc/containerd/config.toml
+
+- name: Configure containerd to use systemd cgroup driver
+  lineinfile:
+    path: /etc/containerd/config.toml
+    regexp: '^\s+SystemdCgroup\s*=.*'
+    line: '            SystemdCgroup = true'
+    insertafter: '^\s+\[plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options\]'
+  notify: restart containerd
+
+- name: Enable and start containerd service
+  systemd:
+    name: containerd
+    enabled: yes
+    state: started
+    daemon_reload: yes
+
+- name: Verify containerd is running
+  systemd:
+    name: containerd
+    state: started
+  register: containerd_status
+  retries: 3
+  delay: 5
+  until: containerd_status.status.ActiveState == "active"

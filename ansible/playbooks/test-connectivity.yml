@@ -1,0 +1,26 @@
+---
+# Playbook to perform basic connectivity checks
+- name: Test connectivity to all VMs
+  hosts: k8s_cluster
+  gather_facts: yes
+  tasks:
+    - name: Ping all hosts
+      ping:
+
+    - name: Get hostname
+      command: hostname
+      register: hostname_output
+      changed_when: false
+
+    - name: Display hostname
+      debug:
+        msg: "Host {{ inventory_hostname }} has hostname: {{ hostname_output.stdout }}"
+
+    - name: Check Python version
+      command: python3 --version
+      register: python_version
+      changed_when: false
+
+    - name: Display Python version
+      debug:
+        var: python_version.stdout

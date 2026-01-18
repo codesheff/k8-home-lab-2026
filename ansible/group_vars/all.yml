@@ -1,0 +1,20 @@
+---
+# Common variables for all hosts
+timezone: "America/New_York"
+ntp_servers:
+  - 0.pool.ntp.org
+  - 1.pool.ntp.org
+
+# Kubernetes configuration
+k8s_version: "1.28"
+k8s_cni: "calico"
+pod_network_cidr: "10.244.0.0/16"
+service_cidr: "10.96.0.0/12"
+
+# Container runtime
+container_runtime: "containerd"
+containerd_version: "1.7.11"
+
+# System settings
+disable_swap: true
+enable_ipv4_forwarding: true

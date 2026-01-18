@@ -1,0 +1,23 @@
+---
+# Main playbook to set up Kubernetes cluster on home lab VMs
+- name: Prepare all nodes for Kubernetes
+  hosts: k8s_cluster
+  become: yes
+  gather_facts: yes
+  roles:
+    - common
+    - containerd
+
+- name: Configure Kubernetes master node
+  hosts: master_nodes
+  become: yes
+  gather_facts: yes
+  roles:
+    - kubernetes
+
+- name: Configure Kubernetes worker nodes
+  hosts: worker_nodes
+  become: yes
+  gather_facts: yes
+  roles:
+    - kubernetes

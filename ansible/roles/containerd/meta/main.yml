@@ -1,0 +1,18 @@
+---
+galaxy_info:
+  author: Home Lab Admin
+  description: Install and configure containerd for Kubernetes
+  company: Home Lab
+  license: MIT
+  min_ansible_version: 2.10
+  platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+  galaxy_tags:
+    - container
+    - containerd
+    - kubernetes
+
+dependencies: []

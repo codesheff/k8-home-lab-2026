@@ -1,0 +1,5 @@
+---
+# defaults file for common role
+timezone: "UTC"
+disable_swap: true
+enable_ipv4_forwarding: true
