@@ -1,0 +1,51 @@
+# Kubernetes
+*.kubeconfig
+kubeconfig
+.kube/
+*-kubeconfig.yaml
+
+# Secrets and sensitive data
+secrets/
+*.key
+*.pem
+*.p12
+*.crt
+*.secret
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+override.tf
+override.tf.json
+
+# Helm
+charts/*.tgz
+*.lock
+
+# Editor and IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# OS specific
+Thumbs.db
+.DS_Store
+
+# Local development
+local/
+.env
+.env.local
