@@ -1,0 +1,17 @@
+---
+# Variables for all Kubernetes hosts
+ansible_python_interpreter: /usr/bin/python3
+
+# System configuration
+timezone: UTC
+ntp_servers:
+  - 0.ubuntu.pool.ntp.org
+  - 1.ubuntu.pool.ntp.org
+
+# Container runtime
+container_runtime: containerd
+container_runtime_version: "1.6.0"
+
+# Kubernetes configuration
+kubernetes_version: "1.27.0"
+kubernetes_cni: cilium

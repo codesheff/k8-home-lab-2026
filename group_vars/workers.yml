@@ -1,0 +1,3 @@
+---
+# Variables for Kubernetes worker nodes
+node_role: worker

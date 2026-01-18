@@ -1,0 +1,10 @@
+---
+# Main playbook to configure all VMs
+- name: Configure Kubernetes VMs
+  hosts: kubernetes
+  become: yes
+  gather_facts: yes
+  roles:
+    - common
+    - container_runtime
+    - kubernetes

@@ -1,0 +1,33 @@
+# Ansible
+*.retry
+.ansible/
+.vault_pass
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local facts cache
+/tmp/ansible_facts
+
+# Sensitive files
+*.pem
+*.key
+*.pub
+group_vars/*/vault.yml
+host_vars/*/vault.yml

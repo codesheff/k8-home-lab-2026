@@ -1,0 +1,4 @@
+# Python dependencies for Ansible
+ansible>=2.12
+jinja2>=3.0
+pyyaml>=5.4
