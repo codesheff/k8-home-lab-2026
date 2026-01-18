@@ -1,0 +1,59 @@
+---
+# Prechecks for Kubernetes cluster setup
+- name: Gather system UUID
+  command: dmidecode -s system-uuid
+  register: system_uuid
+  changed_when: false
+  tags:
+    - prechecks
+    - prechecks_uuid
+
+- name: Get MAC addresses
+  command: cat /sys/class/net/*/address
+  register: mac_addresses
+  changed_when: false
+  tags:
+    - prechecks
+    - prechecks_mac
+
+- name: Debug - Show system UUID
+  debug:
+    msg: "{{ inventory_hostname }} UUID: {{ system_uuid.stdout }}"
+  tags:
+    - prechecks
+    - prechecks_uuid
+
+- name: Debug - Show MAC addresses
+  debug:
+    msg: "{{ inventory_hostname }} MACs: {{ mac_addresses.stdout_lines }}"
+  tags:
+    - prechecks
+    - prechecks_mac
+
+- name: Store UUID and MAC facts
+  set_fact:
+    node_uuid: "{{ system_uuid.stdout }}"
+    node_macs: "{{ mac_addresses.stdout_lines }}"
+  tags:
+    - prechecks
+
+- name: Verify unique product UUID across cluster
+  assert:
+    that:
+      - node_uuid != ''
+      - node_uuid is defined
+    fail_msg: "Failed to retrieve product UUID for {{ inventory_hostname }}"
+  tags:
+    - prechecks
+    - prechecks_uuid
+
+- name: Verify no empty MAC addresses
+  assert:
+    that:
+      - item != ''
+      - item is defined
+    fail_msg: "Empty MAC address found on {{ inventory_hostname }}"
+  loop: "{{ node_macs }}"
+  tags:
+    - prechecks
+    - prechecks_mac

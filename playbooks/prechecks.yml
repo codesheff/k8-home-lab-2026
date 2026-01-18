@@ -1,0 +1,9 @@
+---
+# Prechecks playbook - run before main site playbook
+- name: Run Kubernetes Prechecks
+  hosts: kubernetes
+  gather_facts: yes
+  roles:
+    - prechecks
+  tags:
+    - prechecks

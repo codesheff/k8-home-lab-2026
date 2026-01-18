@@ -1,0 +1,38 @@
+# Chrony NTP configuration
+
+# This directive specifies the location of the file containing ID/key pairs for
+# NTP authentication.
+#keyfile /etc/chrony/chrony.keys
+
+# This directive specifies the directory where the measurement history will
+# be kept. (The default is /var/lib/chrony)
+#basedir /var/lib/chrony
+
+# NTP servers
+{% for server in ntp_servers %}
+server {{ server }} iburst
+{% endfor %}
+
+# Record the rate at which the system clock is gains/losses time.
+driftfile /var/lib/chrony/chrony.drift
+
+# Allow the system clock to be stepped in the first three updates
+# if its offset is larger than 1 second.
+makestep 1.0 3
+
+# Enable kernel synchronization of the real-time clock (RTC).
+rtcsync
+
+# Serve time even if not synchronized to a reliable server.
+local stratum 10
+
+# Specify file containing the PIDs of ntpd and chronyd
+pidfile /run/chrony/chronyd.pid
+
+# Specify the maximum number of sources that chronyd will keep
+# (the default is 1000).
+#maxsources 1000
+
+# Specify the maximum number of NTP samples chronyd will keep
+# (the default is 512).
+#maxsamples 512

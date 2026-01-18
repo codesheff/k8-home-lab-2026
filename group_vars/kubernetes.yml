@@ -1,12 +1,5 @@
 ---
-# Variables for all Kubernetes hosts
-ansible_python_interpreter: /usr/bin/python3
-
-# System configuration
-timezone: UTC
-ntp_servers:
-  - 0.ubuntu.pool.ntp.org
-  - 1.ubuntu.pool.ntp.org
+# Variables for Kubernetes cluster hosts only
 
 # Container runtime
 container_runtime: containerd

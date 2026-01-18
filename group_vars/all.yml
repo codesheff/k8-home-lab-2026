@@ -1,0 +1,12 @@
+---
+# Variables for all hosts
+
+# Connection settings
+ansible_user: steadmin
+ansible_python_interpreter: /usr/bin/python3.12
+
+# System configuration
+timezone: UTC
+ntp_servers:
+  - 0.ubuntu.pool.ntp.org
+  - 1.ubuntu.pool.ntp.org

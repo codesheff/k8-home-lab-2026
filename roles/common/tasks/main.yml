@@ -1,0 +1,73 @@
+---
+# Common role main tasks
+- name: Update apt cache
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+  tags:
+    - common
+    - apt
+
+- name: Upgrade all packages
+  apt:
+    upgrade: full
+  tags:
+    - common
+    - apt
+
+- name: Set timezone
+  timezone:
+    name: "{{ timezone }}"
+  tags:
+    - common
+    - system
+
+- name: Install NTP
+  apt:
+    name: chrony
+    state: present
+  tags:
+    - common
+    - ntp
+
+- name: Debug ntp_servers variable
+  debug:
+    msg: "NTP servers: {{ ntp_servers }}"
+  tags:
+    - common
+    - ntp
+
+- name: Configure NTP servers
+  template:
+    src: chrony.conf.j2
+    dest: /etc/chrony/chrony.conf
+    backup: yes
+    mode: '0644'
+  notify: restart chrony
+  tags:
+    - common
+    - ntp
+
+- name: Ensure NTP service is running
+  systemd:
+    name: chrony
+    state: started
+    enabled: yes
+  tags:
+    - common
+    - ntp
+
+- name: Install essential packages
+  apt:
+    name:
+      - curl
+      - wget
+      - vim
+      - net-tools
+      - htop
+      - git
+      - openssh-client
+    state: present
+  tags:
+    - common
+    - packages
