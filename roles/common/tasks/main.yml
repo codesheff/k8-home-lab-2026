@@ -22,6 +22,24 @@
     - common
     - system
 
+- name: Disable swap
+  shell: |
+    swapoff -a
+  when: ansible_swaptotal_mb > 0
+  tags:
+    - common
+    - system
+
+- name: Remove swap from fstab
+  replace:
+    path: /etc/fstab
+    regexp: '^\s*[^#]*\s+swap\s+'
+    replace: '# '
+    backup: yes
+  tags:
+    - common
+    - system
+
 - name: Install NTP
   apt:
     name: chrony

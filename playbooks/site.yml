@@ -6,5 +6,5 @@
   gather_facts: yes
   roles:
     - common
-    # - container_runtime
+    - container_runtime
     # - kubernetes

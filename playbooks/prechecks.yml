@@ -1,7 +1,17 @@
 ---
 # Prechecks playbook - run before main site playbook
-- name: Run Kubernetes Prechecks
-  hosts: kubernetes
+- name: Run Kubernetes Prechecks on Control Plane
+  hosts: control_plane
+  become: yes
+  gather_facts: yes
+  roles:
+    - prechecks
+  tags:
+    - prechecks
+
+- name: Run Kubernetes Prechecks on Workers
+  hosts: workers
+  become: yes
   gather_facts: yes
   roles:
     - prechecks

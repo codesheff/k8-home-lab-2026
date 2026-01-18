@@ -1,0 +1,39 @@
+---
+# Port definitions for prechecks role
+# These are organized by node type
+
+# Ports required on ALL Kubernetes nodes
+required_ports_all:
+  - port: 10250
+    protocol: tcp
+    service: kubelet API
+
+# Ports required on CONTROL PLANE nodes
+required_ports_control_plane:
+  - port: 6443
+    protocol: tcp
+    service: Kubernetes API Server
+  - port: 2379
+    protocol: tcp
+    service: etcd server client API
+  - port: 2380
+    protocol: tcp
+    service: etcd server peer API
+  - port: 10259
+    protocol: tcp
+    service: kube-scheduler
+  - port: 10257
+    protocol: tcp
+    service: kube-controller-manager
+
+# Ports required on WORKER nodes
+required_ports_worker:
+  - port: 10256 
+    protocol: tcp
+    service: kube-proxy metrics
+  - port: 30000
+    protocol: tcp
+    service: NodePort Services (min)
+  - port: 32767
+    protocol: tcp
+    service: NodePort Services (max)

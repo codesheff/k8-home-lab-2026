@@ -1,0 +1,3 @@
+---
+# Default variables for container_runtime role
+container_runtime: containerd
